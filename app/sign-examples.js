@@ -127,7 +127,7 @@ void loadVocabularySettings().then(()=>{for(const button of buttons){button.hidd
 async function personalVideoLibrary(){
  const host=document.querySelector('.example-options');if(!host)return;
  const panel=document.createElement('section');panel.className='personal-video-library';
- panel.innerHTML=`<h3>Shared reference videos</h3><p>Shared with everyone using this website. No login required. Adding a video does not train recognition.</p><form><label>Word or phrase<input name="label" maxlength="60" required placeholder="e.g. GOOD MORNING"></label><label>Reference video<input name="clip" type="file" accept="video/*" required></label><button class="primary-button" type="submit">Add reference video</button></form><p role="status" class="upload-status"></p><div class="personal-video-list"></div>`;
+ panel.innerHTML=`<h3>Shared reference videos</h3><form><label>Word or phrase<input name="label" maxlength="60" required placeholder="e.g. GOOD MORNING"></label><label>Reference video<input name="clip" type="file" accept="video/*" required></label><button class="primary-button" type="submit">Add reference video</button></form><p role="status" class="upload-status"></p><div class="personal-video-list"></div>`;
  host.append(panel);
  const message=panel.querySelector('.upload-status'),list=panel.querySelector('.personal-video-list'),form=panel.querySelector('form');
  let activeUrl=null;
