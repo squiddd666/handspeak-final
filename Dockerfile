@@ -1,6 +1,7 @@
 FROM python:3.11-slim
 WORKDIR /opt/handspeak
 COPY app ./app
+COPY seed ./seed
 COPY start.py ./start.py
 RUN useradd --uid 10001 --create-home handspeak && mkdir /data && chown handspeak:handspeak /data
 USER handspeak

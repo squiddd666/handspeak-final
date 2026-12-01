@@ -2,6 +2,7 @@ import json,math,hashlib,threading,os
 from pathlib import Path
 LOCK=threading.Lock()
 FILE=Path(os.environ.get('HANDSPEAK_DATA_DIR',str(Path(__file__).parent.parent/'data')))/'shared-words.json'
+SEED=Path(__file__).resolve().parent.parent/"seed"/"shared-words.json"
 def digest(row): return hashlib.sha256(json.dumps(row,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def handle(h,method):
  if h.path.split('?')[0]!='/api/shared-words': return False
@@ -14,7 +15,8 @@ def handle(h,method):
    seq=r.get('sequence')
    if not isinstance(seq,list) or len(seq)!=20 or any(not isinstance(f,list) or len(f)!=128 or any(type(v) not in (int,float) or not math.isfinite(v) or abs(v)>=50 for v in f) or f[0] not in (0,1) or f[64] not in (0,1) for f in seq): h.send_error(422);return True
  with LOCK:
-  rows=json.loads(FILE.read_text()) if FILE.exists() else []
+  source=FILE if FILE.exists() else SEED
+  rows=json.loads(source.read_text(encoding='utf-8')) if source.exists() else []
   if method=='POST':
    labels=data.get('removeLabels',[])
    if not isinstance(labels,list) or any(not isinstance(x,str) for x in labels): h.send_error(422);return True
