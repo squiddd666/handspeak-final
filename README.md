@@ -50,6 +50,10 @@ Open [http://localhost:8000](http://localhost:8000/). Allow camera access when p
 
 See [DEPLOY.md](DEPLOY.md) for hosting, storage, and configuration instructions.
 
+## Contact
+
+Discord: `squid.official`
+
 ## License
 
 Original HandSpeak code and documentation are available under the [MIT License](LICENSE). This license does not relicense bundled models, datasets, reference media, or third-party software. See the [vendor notes](app/vendor/README.md), [model notices](app/third_party/hand-landmarks/NOTICE.md), and [media attributions](app/media/signs/README.md) for source and licensing information.
