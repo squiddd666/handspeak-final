@@ -10,16 +10,6 @@ HandSpeak is a capstone web app for learning and practicing American Sign Langua
 2. Browse the letter and number references or choose a word example to see how it is signed.
 3. Select **Practice at camera**, choose **Start camera**, and allow camera access. Try a supported sign and review the suggested result.
 
-## Screenshots
-
-**Learn:** Browse visual references for ASL signs.
-
-![HandSpeak Learn page](docs/screenshots/learn.png)
-
-**Practice:** Open the webcam workspace to try a supported sign. The camera is off in this screenshot.
-
-![HandSpeak webcam practice workspace](docs/screenshots/practice.png)
-
 ## Capstone project
 
 HandSpeak is a BSIT-4A capstone project at Cavite State University Imus Campus.
