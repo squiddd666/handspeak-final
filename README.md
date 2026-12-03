@@ -4,6 +4,16 @@ HandSpeak is a capstone web app for learning and practicing American Sign Langua
 
 **[Try the live demo](https://handspeak-final.onrender.com/)**
 
+## Capstone project
+
+HandSpeak is a BSIT-4A capstone project at Cavite State University Imus Campus.
+
+### Members
+
+- Narito, Genesis L. (Development)
+- Yap, Johnpaul (Paperwork)
+- Arenas, Edison (Paperwork)
+
 ## Run locally
 
 Requires Python 3.11 or newer. The default SQLite setup does not require additional Python packages.
