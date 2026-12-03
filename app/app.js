@@ -261,6 +261,8 @@ const MOTION_REFERENCE_VIDEOS={
   J:'./media/letters/j.mp4?v=20261122-drive-4',
   Z:'./media/letters/z.mp4?v=20261122-drive-4'
 };
+// The uploaded number photos for 3, 6 and 9 were filed under the wrong digits.
+const NUMBER_REFERENCE_FILES={0:'o',3:'6',6:'9',9:'3'};
 function renderSignLibrary(){
   const pretrained=new Set(baseSamples.map(sample=>sample.label));
   const renderSigns=signs=>signs.map(sign => {
@@ -268,7 +270,7 @@ function renderSignLibrary(){
       ? `<video src="${MOTION_REFERENCE_VIDEOS[sign.letter]}" poster="./media/letters/${sign.letter.toLowerCase()}.jpg?v=20261122-drive-4" aria-label="${sign.name} motion reference: ${sign.hint}" width="212" height="199" muted loop playsinline controls preload="metadata"></video>`
       : sign.digit
       // Number signs have their own photos; zero is the O handshape, so it shows the letter O picture.
-      ? `<img src="./media/letters/${sign.letter==='0'?'o':sign.letter}.jpg?v=20261122-drive-4" alt="${sign.name} number sign: ${sign.hint}" width="240" height="240" loading="lazy" decoding="async">`
+      ? `<img src="./media/letters/${NUMBER_REFERENCE_FILES[sign.letter]??sign.letter}.jpg?v=20261122-drive-4" alt="${sign.name} number sign: ${sign.hint}" width="240" height="240" loading="lazy" decoding="async">`
       : `<img src="./media/letters/${sign.letter.toLowerCase()}.jpg?v=20261122-drive-4" alt="${sign.name} hand sign: ${sign.hint}" width="400" height="400" loading="lazy" decoding="async">`;
     const visual=`<div class="sign-visual sign-photo">${media}</div>`;
     const badge=SHARED_LETTER[sign.letter]?`Same handshape as ${SHARED_LETTER[sign.letter]} · read in Numbers mode`:sign.digit&&pretrained.has(sign.letter)&&sign.letter!=='5'?'Pretrained · experimental':sign.digit&&sign.letter!=='5'?'Personal · teach first':sign.motion?(motionLetterReady?'Motion reference · experimental recognition':'Motion required · model unavailable'):pretrained.has(sign.letter)?'':'Personal · teach first';
