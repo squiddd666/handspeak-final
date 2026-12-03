@@ -4,15 +4,47 @@ HandSpeak is a capstone web app for learning and practicing American Sign Langua
 
 **[Try the live demo](https://handspeak-final.onrender.com/)**
 
+## Quick demo walkthrough
+
+1. Open the [live demo](https://handspeak-final.onrender.com/) and choose **Learn**.
+2. Browse the letter and number references or choose a word example to see how it is signed.
+3. Select **Practice at camera**, choose **Start camera**, and allow camera access. Try a supported sign and review the suggested result.
+
+## Screenshots
+
+**Learn:** Browse visual references for ASL signs.
+
+![HandSpeak Learn page](docs/screenshots/learn.png)
+
+**Practice:** Open the webcam workspace to try a supported sign. The camera is off in this screenshot.
+
+![HandSpeak webcam practice workspace](docs/screenshots/practice.png)
+
 ## Capstone project
 
 HandSpeak is a BSIT-4A capstone project at Cavite State University Imus Campus.
+
+### Objectives
+
+- Give beginners visual references for ASL letters, numbers, and selected words.
+- Provide webcam practice with experimental feedback for supported signs.
+- Let learners record their own examples using **Teach A Sign**.
 
 ### Members
 
 - Narito, Genesis L. (Development)
 - Yap, Johnpaul (Paperwork)
 - Arenas, Edison (Paperwork)
+
+## Technology stack
+
+- **HTML, CSS, and JavaScript** for the browser interface.
+- **MediaPipe** for hand landmark tracking.
+- **Python and SQLite** for the web server and default local storage.
+
+## Limitations
+
+HandSpeak is a practice tool, not a full ASL translator. Recognition covers selected signs and may miss or confuse similar gestures. Lighting, framing, and hand visibility can affect results. Review suggestions before relying on them.
 
 ## Run locally
 
